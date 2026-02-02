@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Money - Layout B: Data Dense</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+            background-color: #F5F5F5;
+            color: #09090B;
+            padding-bottom: 70px;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            background: #FFFFFF;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #E5E7EB;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-icon {
+            font-size: 20px;
+        }
+
+        .header-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .header-right {
+            font-size: 11px;
+            color: #71717A;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Main Content */
+        .content {
+            padding: 16px;
+        }
+
+        /* Split Hero Section */
+        .split-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .hero-box {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        }
+
+        .hero-label {
+            font-size: 11px;
+            font-weight: 500;
+            color: #71717A;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .hero-amount {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .hero-progress {
+            width: 100%;
+            height: 6px;
+            background: #E5E7EB;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .hero-progress-fill {
+            height: 100%;
+            background: #3B82F6;
+            border-radius: 3px;
+        }
+
+        .hero-stat {
+            font-size: 13px;
+            margin: 4px 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-arrow {
+            font-size: 10px;
+        }
+
+        /* Allocation Bar */
+        .allocation-bar {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        }
+
+        .allocation-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .segmented-bar {
+            width: 100%;
+            height: 24px;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .segment {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .segment-needs {
+            background: #10B981;
+            width: 52%;
+        }
+
+        .segment-wants {
+            background: #3B82F6;
+            width: 28%;
+        }
+
+        .segment-savings {
+            background: #F59E0B;
+            width: 20%;
+        }
+
+        /* Split View Container */
+        .split-view {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .panel {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        }
+
+        .panel-title {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            color: #71717A;
+        }
+
+        /* Category List (Compact) */
+        .category-compact {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .category-compact:last-child {
+            margin-bottom: 0;
+        }
+
+        .cat-icon {
+            font-size: 16px;
+            margin-right: 8px;
+        }
+
+        .cat-name {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .cat-amount {
+            font-weight: 600;
+            margin-right: 4px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .cat-trend {
+            font-size: 10px;
+            color: #10B981;
+        }
+
+        .cat-trend.down {
+            color: #EF4444;
+        }
+
+        /* Mini Chart */
+        .mini-chart {
+            width: 100%;
+            height: 100px;
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .chart-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .grid-line {
+            width: 100%;
+            height: 1px;
+            background: #E5E7EB;
+        }
+
+        .chart-line {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 70%;
+            background: linear-gradient(to top, rgba(59, 130, 246, 0.1), transparent);
+            border: 2px solid #3B82F6;
+            border-bottom: none;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .chart-labels-mini {
+            display: flex;
+            justify-content: space-between;
+            font-size: 9px;
+            color: #71717A;
+        }
+
+        .chart-stat {
+            font-size: 12px;
+            color: #10B981;
+            margin-top: 8px;
+        }
+
+        /* Budget Grid */
+        .budget-grid {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        }
+
+        .budget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .budget-title {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #71717A;
+        }
+
+        .budget-count {
+            font-size: 11px;
+            color: #71717A;
+        }
+
+        .budget-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .budget-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .budget-name {
+            width: 80px;
+            font-weight: 500;
+        }
+
+        .budget-bar-mini {
+            flex: 1;
+            height: 6px;
+            background: #E5E7EB;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 0 8px;
+        }
+
+        .budget-fill-mini {
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        .fill-green { background: #10B981; }
+        .fill-yellow { background: #F59E0B; }
+        .fill-red { background: #EF4444; }
+
+        .budget-percent {
+            width: 35px;
+            text-align: right;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .budget-left {
+            width: 90px;
+            text-align: right;
+            font-size: 11px;
+            color: #71717A;
+        }
+
+        /* Info Grid (Alerts + Bills) */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .info-box {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            max-height: 140px;
+            overflow-y: auto;
+        }
+
+        .info-item {
+            font-size: 12px;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .bill-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .bill-name {
+            flex: 1;
+        }
+
+        .bill-days {
+            font-size: 10px;
+            color: #71717A;
+            margin-right: 8px;
+        }
+
+        .bill-amount {
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Transaction Table */
+        .transaction-table {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        }
+
+        .trans-row {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #F4F4F5;
+            font-size: 12px;
+        }
+
+        .trans-row:last-child {
+            border-bottom: none;
+            margin-bottom: 8px;
+        }
+
+        .trans-merchant {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .trans-time {
+            font-size: 11px;
+            color: #71717A;
+            margin-right: 12px;
+            width: 70px;
+        }
+
+        .trans-amount {
+            font-weight: 600;
+            width: 75px;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .trans-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #3B82F6;
+            margin-right: 8px;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #FFFFFF;
+            border-top: 1px solid #E5E7EB;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0 16px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            color: #71717A;
+            text-decoration: none;
+            font-size: 10px;
+        }
+
+        .nav-item.active {
+            color: #3B82F6;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+        }
+
+        .view-link {
+            display: inline-block;
+            color: #3B82F6;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-left">
+            <div class="menu-icon">☰</div>
+            <div class="header-title">Dashboard</div>
+        </div>
+        <div class="header-right">
+            <span>Updated 2m ago</span>
+            <span>⚙️</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <!-- Split Hero -->
+        <div class="split-hero">
+            <div class="hero-box">
+                <div class="hero-label">SAFE TO SPEND</div>
+                <div class="hero-amount">AED 2,450</div>
+                <div class="hero-progress">
+                    <div class="hero-progress-fill" style="width: 79%;"></div>
+                </div>
+            </div>
+            <div class="hero-box">
+                <div class="hero-label">THIS MONTH</div>
+                <div class="hero-stat">Income: AED 12,000 <span class="stat-arrow">↑</span></div>
+                <div class="hero-stat">Expenses: AED 9,550 <span class="stat-arrow">↑</span></div>
+            </div>
+        </div>
+
+        <!-- Allocation Bar -->
+        <div class="allocation-bar">
+            <div class="allocation-labels">
+                <span>NEEDS 52%</span>
+                <span>WANTS 28%</span>
+                <span>SAVINGS 20%</span>
+            </div>
+            <div class="segmented-bar">
+                <div class="segment segment-needs">52%</div>
+                <div class="segment segment-wants">28%</div>
+                <div class="segment segment-savings">20%</div>
+            </div>
+        </div>
+
+        <!-- Split View (Categories + Chart) -->
+        <div class="split-view">
+            <!-- Left Panel: Categories -->
+            <div class="panel">
+                <div class="panel-title">TOP CATEGORIES</div>
+                <div class="category-compact">
+                    <span class="cat-icon">🥬</span>
+                    <span class="cat-name">Groceries</span>
+                    <span class="cat-amount">1,800</span>
+                    <span class="cat-trend">▴</span>
+                </div>
+                <div class="category-compact">
+                    <span class="cat-icon">🍽️</span>
+                    <span class="cat-name">Dining</span>
+                    <span class="cat-amount">1,200</span>
+                    <span class="cat-trend">▴</span>
+                </div>
+                <div class="category-compact">
+                    <span class="cat-icon">🚗</span>
+                    <span class="cat-name">Transport</span>
+                    <span class="cat-amount">650</span>
+                    <span class="cat-trend down">▾</span>
+                </div>
+                <div class="category-compact">
+                    <span class="cat-icon">🎬</span>
+                    <span class="cat-name">Entertainment</span>
+                    <span class="cat-amount">420</span>
+                    <span class="cat-trend">▴</span>
+                </div>
+                <div class="category-compact">
+                    <span class="cat-icon">🛍️</span>
+                    <span class="cat-name">Shopping</span>
+                    <span class="cat-amount">380</span>
+                    <span class="cat-trend down">▾</span>
+                </div>
+            </div>
+
+            <!-- Right Panel: Trend Chart -->
+            <div class="panel">
+                <div class="panel-title">LAST 6 MONTHS TREND</div>
+                <div class="mini-chart">
+                    <div class="chart-grid">
+                        <div class="grid-line"></div>
+                        <div class="grid-line"></div>
+                        <div class="grid-line"></div>
+                    </div>
+                    <div class="chart-line"></div>
+                </div>
+                <div class="chart-labels-mini">
+                    <span>Sep</span>
+                    <span>Oct</span>
+                    <span>Nov</span>
+                    <span>Dec</span>
+                    <span>Jan</span>
+                    <span>Feb</span>
+                </div>
+                <div class="chart-stat">↑ 12% vs last month</div>
+            </div>
+        </div>
+
+        <!-- Budget Grid -->
+        <div class="budget-grid">
+            <div class="budget-header">
+                <div class="budget-title">BUDGETS</div>
+                <div class="budget-count">3 of 5 Active</div>
+            </div>
+            <div class="budget-row">
+                <div class="budget-name">Groceries</div>
+                <div class="budget-bar-mini">
+                    <div class="budget-fill-mini fill-red" style="width: 90%;"></div>
+                </div>
+                <div class="budget-percent">90%</div>
+                <div class="budget-left">AED 200 left</div>
+            </div>
+            <div class="budget-row">
+                <div class="budget-name">Dining Out</div>
+                <div class="budget-bar-mini">
+                    <div class="budget-fill-mini fill-yellow" style="width: 60%;"></div>
+                </div>
+                <div class="budget-percent">60%</div>
+                <div class="budget-left">AED 480 left</div>
+            </div>
+            <div class="budget-row">
+                <div class="budget-name">Transport</div>
+                <div class="budget-bar-mini">
+                    <div class="budget-fill-mini fill-green" style="width: 40%;"></div>
+                </div>
+                <div class="budget-percent">40%</div>
+                <div class="budget-left">AED 360 left</div>
+            </div>
+        </div>
+
+        <!-- Info Grid (Alerts + Bills) -->
+        <div class="info-grid">
+            <!-- Alerts -->
+            <div class="info-box">
+                <div class="panel-title">ALERTS (2)</div>
+                <div class="info-item">
+                    ⚠️ Dining: 3 merchants = 65% spending
+                </div>
+                <div class="info-item">
+                    💡 Saved AED 200 more this month
+                </div>
+            </div>
+
+            <!-- Upcoming Bills -->
+            <div class="info-box">
+                <div class="panel-title">UPCOMING BILLS</div>
+                <div class="bill-row">
+                    <span class="bill-name">💡 DEWA</span>
+                    <span class="bill-days">3 days</span>
+                    <span class="bill-amount">450</span>
+                </div>
+                <div class="bill-row">
+                    <span class="bill-name">📱 Du</span>
+                    <span class="bill-days">5 days</span>
+                    <span class="bill-amount">200</span>
+                </div>
+                <div class="bill-row">
+                    <span class="bill-name">🏠 Rent</span>
+                    <span class="bill-days">12 days</span>
+                    <span class="bill-amount">6,000</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="transaction-table">
+            <div class="budget-title">RECENT TRANSACTIONS</div>
+            <div class="trans-row">
+                <div class="trans-dot"></div>
+                <div class="trans-merchant">Carrefour</div>
+                <div class="trans-time">Today 14:32</div>
+                <div class="trans-amount">-AED 145</div>
+            </div>
+            <div class="trans-row">
+                <div class="trans-dot"></div>
+                <div class="trans-merchant">Starbucks</div>
+                <div class="trans-time">Today 09:15</div>
+                <div class="trans-amount">-AED 28</div>
+            </div>
+            <div class="trans-row">
+                <div class="trans-dot"></div>
+                <div class="trans-merchant">Uber</div>
+                <div class="trans-time">Today 08:45</div>
+                <div class="trans-amount">-AED 32</div>
+            </div>
+            <div class="trans-row">
+                <div class="trans-dot"></div>
+                <div class="trans-merchant">Noon</div>
+                <div class="trans-time">Yesterday</div>
+                <div class="trans-amount">-AED 89</div>
+            </div>
+            <a href="#" class="view-link">View All →</a>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <div class="nav-icon">◉</div>
+            <div>Home</div>
+        </a>
+        <a href="#" class="nav-item">
+            <div class="nav-icon">▤</div>
+            <div>Budget</div>
+        </a>
+        <a href="#" class="nav-item">
+            <div class="nav-icon">+</div>
+            <div>Add</div>
+        </a>
+        <a href="#" class="nav-item">
+            <div class="nav-icon">≡</div>
+            <div>Trans</div>
+        </a>
+        <a href="#" class="nav-item">
+            <div class="nav-icon">○</div>
+            <div>More</div>
+        </a>
+    </div>
+</body>
+</html>

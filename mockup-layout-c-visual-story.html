@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Money - Layout C: Visual Story</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(180deg, #FEF3C7 0%, #FEF9C3 100%);
+            color: #111827;
+            padding-bottom: 90px;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 16px 24px;
+            border-bottom: 2px solid rgba(139, 92, 246, 0.1);
+            z-index: 100;
+        }
+
+        .greeting {
+            font-size: 20px;
+            font-weight: 700;
+            color: #8B5CF6;
+            margin-bottom: 4px;
+        }
+
+        .tagline {
+            font-size: 13px;
+            color: #6B7280;
+        }
+
+        .header-icons {
+            position: absolute;
+            top: 16px;
+            right: 24px;
+            display: flex;
+            gap: 16px;
+            font-size: 22px;
+        }
+
+        .notification-badge-c {
+            position: relative;
+        }
+
+        .badge-count-c {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #EF4444;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Content */
+        .content {
+            padding: 24px;
+        }
+
+        /* Card Base */
+        .card-visual {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+            border-top: 4px solid;
+        }
+
+        .card-purple { border-top-color: #8B5CF6; }
+        .card-pink { border-top-color: #EC4899; }
+        .card-blue { border-top-color: #3B82F6; }
+        .card-green { border-top-color: #10B981; }
+        .card-orange { border-top-color: #F59E0B; }
+
+        /* Hero Card with Illustration */
+        .hero-illustration {
+            text-align: center;
+            font-size: 64px;
+            margin-bottom: 16px;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        .hero-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #8B5CF6;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .hero-amount-visual {
+            font-size: 48px;
+            font-weight: 800;
+            color: #8B5CF6;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(139, 92, 246, 0.1);
+        }
+
+        .context-box {
+            background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .context-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #92400E;
+        }
+
+        .context-item {
+            font-size: 14px;
+            margin: 4px 0;
+            color: #78350F;
+        }
+
+        /* Card Titles */
+        .card-title-visual {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .title-icon {
+            font-size: 24px;
+        }
+
+        /* Colorful Donut */
+        .donut-visual {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #10B981 0% 52%,
+                #3B82F6 52% 80%,
+                #F59E0B 80% 100%
+            );
+            margin: 20px auto;
+            position: relative;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .donut-visual::after {
+            content: '';
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            background: white;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .donut-labels-visual {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .donut-label-visual {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            background: linear-gradient(135deg, #F9FAFB, #F3F4F6);
+            border-radius: 12px;
+        }
+
+        .label-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .color-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .label-name {
+            font-weight: 600;
+        }
+
+        .label-percent {
+            font-size: 16px;
+            font-weight: 700;
+            color: #6B7280;
+        }
+
+        .label-amount {
+            font-size: 13px;
+            color: #9CA3AF;
+        }
+
+        .encouragement {
+            background: linear-gradient(135deg, #D1FAE5, #A7F3D0);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            margin-top: 16px;
+            font-weight: 600;
+            color: #065F46;
+        }
+
+        /* Progress Card with Illustration */
+        .progress-visual {
+            margin: 20px 0;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .progress-bar-visual {
+            width: 100%;
+            height: 16px;
+            background: #E5E7EB;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-fill-visual {
+            height: 100%;
+            background: linear-gradient(90deg, #8B5CF6, #A855F7);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(139, 92, 246, 0.4);
+        }
+
+        .progress-message {
+            background: linear-gradient(135deg, #DBEAFE, #BFDBFE);
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 12px;
+            text-align: center;
+            font-weight: 600;
+            color: #1E40AF;
+        }
+
+        .runner-illustration {
+            text-align: center;
+            font-size: 48px;
+            margin: 16px 0;
+        }
+
+        /* Spending Categories with Commentary */
+        .category-visual {
+            margin-bottom: 20px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .category-emoji {
+            font-size: 28px;
+        }
+
+        .category-info {
+            flex: 1;
+        }
+
+        .category-name-visual {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .category-bar-visual {
+            width: 100%;
+            height: 12px;
+            background: #E5E7EB;
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+
+        .bar-fill-gradient {
+            height: 100%;
+            border-radius: 6px;
+        }
+
+        .fill-groceries {
+            background: linear-gradient(90deg, #22C55E, #10B981);
+        }
+
+        .fill-dining {
+            background: linear-gradient(90deg, #F97316, #EA580C);
+        }
+
+        .fill-transport {
+            background: linear-gradient(90deg, #06B6D4, #0891B2);
+        }
+
+        .fill-entertainment {
+            background: linear-gradient(90deg, #A855F7, #9333EA);
+        }
+
+        .commentary {
+            font-size: 13px;
+            color: #6B7280;
+            font-style: italic;
+            margin-top: 4px;
+        }
+
+        .view-all-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #8B5CF6, #A855F7);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            margin-top: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Insight Card with Character */
+        .insight-character {
+            text-align: center;
+            font-size: 56px;
+            margin-bottom: 16px;
+        }
+
+        .insight-box {
+            background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .insight-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #92400E;
+            margin-bottom: 8px;
+        }
+
+        .insight-text {
+            font-size: 14px;
+            color: #78350F;
+            line-height: 1.5;
+        }
+
+        .insight-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .btn-accept {
+            padding: 12px;
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-dismiss {
+            padding: 12px;
+            background: #F3F4F6;
+            color: #6B7280;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Achievements */
+        .achievement-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .achievement-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: linear-gradient(135deg, #D1FAE5, #A7F3D0);
+            border-radius: 12px;
+        }
+
+        .achievement-check {
+            font-size: 24px;
+        }
+
+        .achievement-text {
+            flex: 1;
+            font-weight: 600;
+            color: #065F46;
+        }
+
+        .streak-box {
+            background: linear-gradient(135deg, #FEE2E2, #FECACA);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .streak-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: #991B1B;
+        }
+
+        /* Goals */
+        .goal-item {
+            margin-bottom: 20px;
+        }
+
+        .goal-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .goal-emoji {
+            font-size: 32px;
+        }
+
+        .goal-name {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .goal-bar {
+            width: 100%;
+            height: 14px;
+            background: #E5E7EB;
+            border-radius: 7px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+
+        .goal-fill {
+            height: 100%;
+            border-radius: 7px;
+        }
+
+        .goal-fill-1 {
+            background: linear-gradient(90deg, #3B82F6, #2563EB);
+        }
+
+        .goal-fill-2 {
+            background: linear-gradient(90deg, #F59E0B, #D97706);
+        }
+
+        .goal-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .goal-progress {
+            font-weight: 600;
+        }
+
+        .goal-message {
+            font-size: 13px;
+            color: #6B7280;
+            font-style: italic;
+        }
+
+        /* Transaction List */
+        .date-group {
+            margin-bottom: 16px;
+        }
+
+        .date-header {
+            font-size: 13px;
+            font-weight: 700;
+            color: #6B7280;
+            margin-bottom: 8px;
+        }
+
+        .trans-visual {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #F9FAFB;
+            border-radius: 12px;
+            margin-bottom: 8px;
+        }
+
+        .trans-icon {
+            font-size: 24px;
+        }
+
+        .trans-details {
+            flex: 1;
+        }
+
+        .trans-merchant-visual {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .trans-category {
+            font-size: 12px;
+            color: #6B7280;
+        }
+
+        .trans-amount-visual {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav-visual {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 2px solid rgba(139, 92, 246, 0.1);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0 24px 0;
+        }
+
+        .nav-item-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: #9CA3AF;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .nav-item-visual.active {
+            color: #8B5CF6;
+        }
+
+        .nav-icon-visual {
+            font-size: 26px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="greeting">👋 Hey Sameer!</div>
+        <div class="tagline">Ready to crush your money goals?</div>
+        <div class="header-icons">
+            <div class="notification-badge-c">
+                🔔
+                <span class="badge-count-c">2</span>
+            </div>
+            <div>✨</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <!-- Hero Card with Illustration -->
+        <div class="card-visual card-purple">
+            <div class="hero-illustration">💰</div>
+            <div class="hero-title">💰 Safe to Spend</div>
+            <div class="hero-amount-visual">AED 2,450</div>
+
+            <div class="context-box">
+                <div class="context-title">That's enough for:</div>
+                <div class="context-item">🍕 150 shawarmas or</div>
+                <div class="context-item">☕ 61 lattes or</div>
+                <div class="context-item">🎬 12 cinema tickets</div>
+            </div>
+        </div>
+
+        <!-- Money Split Card -->
+        <div class="card-visual card-blue">
+            <div class="card-title-visual">
+                <span class="title-icon">📊</span>
+                <span>Your Money Split</span>
+            </div>
+
+            <div class="donut-visual"></div>
+
+            <div class="donut-labels-visual">
+                <div class="donut-label-visual">
+                    <div class="label-left">
+                        <div class="color-dot color-needs"></div>
+                        <div class="label-name">Needs</div>
+                    </div>
+                    <div>
+                        <div class="label-percent">52%</div>
+                        <div class="label-amount">AED 6,240</div>
+                    </div>
+                </div>
+                <div class="donut-label-visual">
+                    <div class="label-left">
+                        <div class="color-dot color-wants"></div>
+                        <div class="label-name">Wants</div>
+                    </div>
+                    <div>
+                        <div class="label-percent">28%</div>
+                        <div class="label-amount">AED 3,360</div>
+                    </div>
+                </div>
+                <div class="donut-label-visual">
+                    <div class="label-left">
+                        <div class="color-dot color-savings"></div>
+                        <div class="label-name">Savings</div>
+                    </div>
+                    <div>
+                        <div class="label-percent">20%</div>
+                        <div class="label-amount">AED 2,400</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="encouragement">
+                ✨ You're 2% ahead of target! Great job!
+            </div>
+        </div>
+
+        <!-- Monthly Progress Card -->
+        <div class="card-visual card-pink">
+            <div class="card-title-visual">
+                <span class="title-icon">🎯</span>
+                <span>Monthly Progress</span>
+            </div>
+
+            <div class="progress-visual">
+                <div class="progress-stats">
+                    <span>Day 18 of 28</span>
+                    <span>64%</span>
+                </div>
+                <div class="progress-bar-visual">
+                    <div class="progress-fill-visual" style="width: 64%;"></div>
+                </div>
+            </div>
+
+            <div class="progress-message">
+                You're on track! 🎉
+            </div>
+
+            <div class="runner-illustration">🏃‍♂️💨</div>
+        </div>
+
+        <!-- Spending Categories Card -->
+        <div class="card-visual card-green">
+            <div class="card-title-visual">
+                <span class="title-icon">🛍️</span>
+                <span>Where Your Money Went</span>
+            </div>
+
+            <div class="category-visual">
+                <div class="category-header">
+                    <div class="category-emoji">🥬</div>
+                    <div class="category-info">
+                        <div class="category-name-visual">Groceries</div>
+                    </div>
+                    <div style="font-weight: 700; font-size: 16px;">AED 1,800</div>
+                </div>
+                <div class="category-bar-visual">
+                    <div class="bar-fill-gradient fill-groceries" style="width: 90%;"></div>
+                </div>
+                <div class="commentary">"Fed well this month!"</div>
+            </div>
+
+            <div class="category-visual">
+                <div class="category-header">
+                    <div class="category-emoji">🍽️</div>
+                    <div class="category-info">
+                        <div class="category-name-visual">Dining Out</div>
+                    </div>
+                    <div style="font-weight: 700; font-size: 16px;">AED 1,200</div>
+                </div>
+                <div class="category-bar-visual">
+                    <div class="bar-fill-gradient fill-dining" style="width: 60%;"></div>
+                </div>
+                <div class="commentary">"Yum! Coffee = 28% of this"</div>
+            </div>
+
+            <div class="category-visual">
+                <div class="category-header">
+                    <div class="category-emoji">🚗</div>
+                    <div class="category-info">
+                        <div class="category-name-visual">Transport</div>
+                    </div>
+                    <div style="font-weight: 700; font-size: 16px;">AED 650</div>
+                </div>
+                <div class="category-bar-visual">
+                    <div class="bar-fill-gradient fill-transport" style="width: 32%;"></div>
+                </div>
+                <div class="commentary">"↓ 15% vs last month"</div>
+            </div>
+
+            <div class="category-visual">
+                <div class="category-header">
+                    <div class="category-emoji">🎬</div>
+                    <div class="category-info">
+                        <div class="category-name-visual">Entertainment</div>
+                    </div>
+                    <div style="font-weight: 700; font-size: 16px;">AED 420</div>
+                </div>
+                <div class="category-bar-visual">
+                    <div class="bar-fill-gradient fill-entertainment" style="width: 21%;"></div>
+                </div>
+                <div class="commentary">"Movie night x3"</div>
+            </div>
+
+            <button class="view-all-btn">See All Categories →</button>
+        </div>
+
+        <!-- Smart Insights Card -->
+        <div class="card-visual card-orange">
+            <div class="card-title-visual">
+                <span class="title-icon">⚡</span>
+                <span>Smart Insights Just for You</span>
+            </div>
+
+            <div class="insight-character">💡</div>
+
+            <div class="insight-box">
+                <div class="insight-title">💡 Coffee Alert!</div>
+                <div class="insight-text">
+                    You visited Starbucks 12 times this month (AED 336). That's AED 112 more than last month. Maybe time for a home espresso machine? ☕
+                </div>
+            </div>
+
+            <div class="insight-buttons">
+                <button class="btn-accept">Sounds Good</button>
+                <button class="btn-dismiss">Nah, I Love My Lattes</button>
+            </div>
+        </div>
+
+        <!-- Achievements Card -->
+        <div class="card-visual card-green">
+            <div class="card-title-visual">
+                <span class="title-icon">🎊</span>
+                <span>Your Wins This Month</span>
+            </div>
+
+            <div class="achievement-list">
+                <div class="achievement-item">
+                    <div class="achievement-check">✅</div>
+                    <div class="achievement-text">Stayed under budget 3 weeks in a row</div>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-check">✅</div>
+                    <div class="achievement-text">Saved AED 200 more than planned</div>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-check">✅</div>
+                    <div class="achievement-text">No forgotten subscriptions!</div>
+                </div>
+            </div>
+
+            <div class="streak-box">
+                <div class="streak-text">Streak: 🔥🔥🔥 3 months strong!</div>
+            </div>
+        </div>
+
+        <!-- Active Goals Card -->
+        <div class="card-visual card-blue">
+            <div class="card-title-visual">
+                <span class="title-icon">🎯</span>
+                <span>Active Goals</span>
+            </div>
+
+            <div class="goal-item">
+                <div class="goal-header">
+                    <div class="goal-emoji">🏖️</div>
+                    <div class="goal-name">Dubai Trip</div>
+                </div>
+                <div class="goal-bar">
+                    <div class="goal-fill goal-fill-1" style="width: 60%;"></div>
+                </div>
+                <div class="goal-stats">
+                    <div class="goal-progress">AED 6,000 of AED 10,000</div>
+                    <div class="goal-progress">60%</div>
+                </div>
+                <div class="goal-message">"Almost there! 🎉"</div>
+            </div>
+
+            <div class="goal-item">
+                <div class="goal-header">
+                    <div class="goal-emoji">🚗</div>
+                    <div class="goal-name">Car Down Payment</div>
+                </div>
+                <div class="goal-bar">
+                    <div class="goal-fill goal-fill-2" style="width: 15%;"></div>
+                </div>
+                <div class="goal-stats">
+                    <div class="goal-progress">AED 3,000 of AED 20,000</div>
+                    <div class="goal-progress">15%</div>
+                </div>
+                <div class="goal-message">"Great start!"</div>
+            </div>
+        </div>
+
+        <!-- Recent Transactions Card -->
+        <div class="card-visual card-purple">
+            <div class="card-title-visual">
+                <span class="title-icon">💸</span>
+                <span>Recent Moves</span>
+            </div>
+
+            <div class="date-group">
+                <div class="date-header">Today</div>
+                <div class="trans-visual">
+                    <div class="trans-icon">🛒</div>
+                    <div class="trans-details">
+                        <div class="trans-merchant-visual">Carrefour</div>
+                        <div class="trans-category">Grocery</div>
+                    </div>
+                    <div class="trans-amount-visual">-AED 145</div>
+                </div>
+                <div class="trans-visual">
+                    <div class="trans-icon">☕</div>
+                    <div class="trans-details">
+                        <div class="trans-merchant-visual">Starbucks</div>
+                        <div class="trans-category">Coffee</div>
+                    </div>
+                    <div class="trans-amount-visual">-AED 28</div>
+                </div>
+            </div>
+
+            <div class="date-group">
+                <div class="date-header">Yesterday</div>
+                <div class="trans-visual">
+                    <div class="trans-icon">🚗</div>
+                    <div class="trans-details">
+                        <div class="trans-merchant-visual">Uber</div>
+                        <div class="trans-category">Commute</div>
+                    </div>
+                    <div class="trans-amount-visual">-AED 32</div>
+                </div>
+                <div class="trans-visual">
+                    <div class="trans-icon">📦</div>
+                    <div class="trans-details">
+                        <div class="trans-merchant-visual">Noon</div>
+                        <div class="trans-category">Shopping</div>
+                    </div>
+                    <div class="trans-amount-visual">-AED 89</div>
+                </div>
+            </div>
+
+            <button class="view-all-btn">See Everything →</button>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav-visual">
+        <a href="#" class="nav-item-visual active">
+            <div class="nav-icon-visual">🏠</div>
+            <div>Home</div>
+        </a>
+        <a href="#" class="nav-item-visual">
+            <div class="nav-icon-visual">📊</div>
+            <div>Budgets</div>
+        </a>
+        <a href="#" class="nav-item-visual">
+            <div class="nav-icon-visual">➕</div>
+            <div>Add</div>
+        </a>
+        <a href="#" class="nav-item-visual">
+            <div class="nav-icon-visual">🎯</div>
+            <div>Goals</div>
+        </a>
+        <a href="#" class="nav-item-visual">
+            <div class="nav-icon-visual">🔔</div>
+            <div>Alerts</div>
+        </a>
+    </div>
+</body>
+</html>
